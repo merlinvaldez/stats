@@ -2,7 +2,9 @@
  * @param {number[]} numbers an array of integers
  * @returns {number} the length of the array
  */
+
 function getLength(numbers) {
+  return numbers.length;
   // TODO
 }
 
@@ -10,7 +12,14 @@ function getLength(numbers) {
  * @param {number[]} numbers an array of integers
  * @returns {number} the sum of the numbers
  */
+
 function getSum(numbers) {
+  let total = 0;
+  for (let i = 0; i < getLength(numbers); i++) {
+    total = total + numbers[i];
+  }
+  return total;
+
   // TODO
 }
 
@@ -19,6 +28,7 @@ function getSum(numbers) {
  * @returns {number} the mean of the numbers
  */
 function getMean(numbers) {
+  return getSum(numbers) / getLength(numbers);
   // TODO
 }
 
@@ -27,6 +37,12 @@ function getMean(numbers) {
  * @returns {number} the smallest of the numbers
  */
 function getMin(numbers) {
+  let minimum = numbers[0];
+  for (let i = 1; i < getLength(numbers); i++)
+    if (numbers[i] < minimum) {
+      minimum = numbers[i];
+    }
+  return minimum;
   // TODO
 }
 
@@ -35,6 +51,12 @@ function getMin(numbers) {
  * @returns {number} the largest of the numbers
  */
 function getMax(numbers) {
+  let maximum = numbers[0];
+  for (let i = 1; i < getLength(numbers); i++)
+    if (numbers[i] > maximum) {
+      maximum = numbers[i];
+    }
+  return maximum;
   // TODO
 }
 
@@ -43,6 +65,7 @@ function getMax(numbers) {
  * @returns {number} the range of the numbers (max - min)
  */
 function getRange(numbers) {
+  return getMax(numbers) - getMin(numbers);
   // TODO
 }
 
@@ -51,6 +74,13 @@ function getRange(numbers) {
  * @returns {number[]} the even numbers in the array
  */
 function getEvens(numbers) {
+  let evens = [];
+  for (let i = 0; i < getLength(numbers); i++)
+    if (numbers[i] % 2 === 0) {
+      evens.push(numbers[i]);
+    }
+  return evens;
+
   // TODO
 }
 
@@ -59,8 +89,16 @@ function getEvens(numbers) {
  * @returns {number[]} the odd numbers in the array
  */
 function getOdds(numbers) {
+  let odds = [];
+  for (let i = 0; i < getLength(numbers); i++)
+    if (numbers[i] % 2 !== 0) {
+      odds.push(numbers[i]);
+    }
+  return odds;
   // TODO
 }
+
+//THIS WAS HELLA HARD FAM LOL
 
 // === READ BUT DO NOT EDIT THE CODE BELOW ===
 
